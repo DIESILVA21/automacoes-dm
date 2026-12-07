@@ -1,0 +1,26 @@
+{
+  "_comum": {
+    "modo": "contains",
+    "interesse": ["QUERO", "PLANTA", "LINK", "MANDA", "MANDE", "QUANTO", "QNTO", "QTO", "CUSTA","VALOR", "VLR", "PREÇO", "PRECO", "COMPRAR", "COMO COMPRA", "ONDE COMPRA", "INTERESSE", "ME PASSA"],
+    "bloquear": ["MUITO CARO", "CARO DEMAIS", "TÁ CARO", "TA CARO", "GOLPE", "FAKE", "MENTIRA", "ENGANAÇÃO", "ENGANACAO"]
+  },
+  "CASA": {
+    "palavras": ["CASA"],
+    "excluir": ["CASAMENTO", "CASAL", "CASADO", "CASADA", "CASAR"],
+    "respostas": ["Te mandei a planta por mensagem! 📩", "Olha suas mensagens, já te enviei 🏠", "Enviado! Confere suas mensagens 🔥"],
+    "dm": "Oi {{first_name}}! Que bom ter você por aqui 🏡✨\n\nVi seu comentário! Aqui está a planta dessa casa pra você:\n\n📐 Planta baixa com todas as medidas\n🏠 Vista em 3D da casa\n📊 Quadro de áreas de cada cômodo\n\nÉ SÓ TOCAR NO BOTÃO 👇",
+    "botao": "QUERO A PLANTA 🏠"
+  },
+  "PLANTA": {
+    "palavras": ["PLANTA"],
+    "respostas": ["Te mandei a planta por mensagem! 📩", "Já te enviei, olha suas mensagens 👀", "Enviado! Confere suas mensagens 🏠"],
+    "dm": "Oi {{first_name}}! Que bom ter você por aqui 🏡✨\n\nVi seu comentário! Aqui está a planta que você pediu:\n\n📐 Planta baixa com todas as medidas\n🏠 Vista em 3D da casa\n📊 Quadro de áreas de cada cômodo\n\nÉ SÓ TOCAR NO BOTÃO 👇",
+    "botao": "QUERO A PLANTA 📐"
+  },
+  "QUERO": {
+    "palavras": ["QUERO"],
+    "respostas": ["Te mandei por mensagem! 📩", "Já te enviei, olha suas mensagens 👀", "Enviado! Confere suas mensagens 🔥"],
+    "dm": "Oi {{first_name}}! Que bom ter você por aqui 🏡✨\n\nVi seu comentário! Aqui está a planta desse projeto:\n\n📐 Planta baixa com todas as medidas\n🏠 Vista em 3D da casa\n📊 Quadro de áreas de cada cômodo\n\nÉ SÓ TOCAR NO BOTÃO 👇",
+    "botao": "QUERO A PLANTA 🔥"
+  }
+}
