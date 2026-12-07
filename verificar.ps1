@@ -42,7 +42,11 @@ $contas = @((Invoke-Zernio GET "/accounts").accounts | Where-Object { $_.isActiv
 $profileId = Get-Id ($contas | Select-Object -First 1).profileId
 $autos = @((Invoke-Zernio GET "/comment-automations?profileId=$profileId").automations)
 $jaTem = @{}
-foreach ($a in $autos) { if ($a.platformPostId) { $jaTem[[string]$a.platformPostId] = $true } }
+foreach ($a in $autos) {
+  if ($a.platformPostId) { $jaTem[[string]$a.platformPostId] = $true }
+  # armada antes de publicar (armar-agendados.ps1): chave = postId do Zernio + conta
+  if ($a.postId) { $jaTem["$($a.postId)|$(Get-Id $a.accountId)"] = $true }
+}
 
 # Posts a verificar
 if ($SimularPostId) {
@@ -70,6 +74,7 @@ foreach ($post in $posts) {
     $accId = Get-Id $alvoP.accountId
     $acc = $contas | Where-Object { $_._id -eq $accId } | Select-Object -First 1
     if (-not $acc) { "ERRO: conta $accId nao encontrada"; $erros++; continue }
+    if ($jaTem["$($post._id)|$accId"]) { "[$rede] post $($post._id) ja tem automacao armada"; continue }
 
     $url = $alvoP.platformPostUrl
     $code = Get-Codigo $url
